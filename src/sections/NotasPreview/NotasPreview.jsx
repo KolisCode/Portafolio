@@ -10,7 +10,7 @@ function NotasPreview() {
     <section id="notas-preview" className="section notas-preview">
       <div className="notas-preview__head">
         <div>
-          <p className="section__label">notas</p>
+          <p className="section__label">Notas</p>
           <h2 className="section__title notas-preview__title">Del blog</h2>
         </div>
         <Link to="/notas" className="notas-preview__todas">

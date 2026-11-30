@@ -12,29 +12,25 @@ import biodont1 from '../assets/proyectos/biodont-1.webp'
 import biodont2 from '../assets/proyectos/biodont-2.webp'
 import biodont3 from '../assets/proyectos/biodont-3.webp'
 import biodont4 from '../assets/proyectos/biodont-4.webp'
+import biodont5 from '../assets/proyectos/biodont-5.webp'
+import biodont6 from '../assets/proyectos/biodont-6.webp'
+import biodont7 from '../assets/proyectos/biodont-7.webp'
+import biodont8 from '../assets/proyectos/biodont-8.webp'
+import biodont9 from '../assets/proyectos/biodont-9.webp'
 
 import koliskit1 from '../assets/proyectos/koliskit-1.webp'
 import koliskit2 from '../assets/proyectos/koliskit-2.webp'
 import koliskit3 from '../assets/proyectos/koliskit-3.webp'
 import koliskit4 from '../assets/proyectos/koliskit-4.webp'
 
-import coreframe1 from '../assets/proyectos/coreframe-1.webp'
-import coreframe2 from '../assets/proyectos/coreframe-2.webp'
-import coreframe3 from '../assets/proyectos/coreframe-3.webp'
-import coreframe4 from '../assets/proyectos/coreframe-4.webp'
-
 import geoagent1 from '../assets/proyectos/geoagent-1.webp'
 import geoagent2 from '../assets/proyectos/geoagent-2.webp'
 import geoagent3 from '../assets/proyectos/geoagent-3.webp'
 
-import dentalsaas1 from '../assets/proyectos/dentalsaas-1.webp'
-import dentalsaas2 from '../assets/proyectos/dentalsaas-2.webp'
-import dentalsaas3 from '../assets/proyectos/dentalsaas-3.webp'
-
 /**
  * Fuente de verdad de proyectos.
  *
- * Campos de card (home): id, slug, nombre, tagline, descripcion, stack[], estado,
+ * Campos de card (home): id, slug, nombre, tagline, descripcion, stack[], estado ('En producción' | 'En desarrollo' | 'Caso de estudio'),
  *   imagenes[], github, demo, destacado
  * Campo de caso de estudio (página /proyectos/:slug): `caso`
  *   { rol, periodo, resumen, problema, solucion, arquitectura[], decisiones[], resultados[] }
@@ -43,7 +39,7 @@ import dentalsaas3 from '../assets/proyectos/dentalsaas-3.webp'
  *   - resultados:   array de strings (impacto / logros)
  *   Todo `caso` es opcional; la página degrada con gracia si falta un bloque.
  */
-export const proyectos = [
+const lista = [
     {
         id: 4,
         slug: 'koliskit',
@@ -51,10 +47,10 @@ export const proyectos = [
         tagline: 'Toolbox de utilidades en línea con API pública.',
         descripcion: 'Toolbox de utilidades en línea: acortador de enlaces con analytics, códigos QR, contraseñas seguras, conversor de monedas y unidades. Landing pública + API REST con API keys, rate limiting por plan y documentación OpenAPI.',
         stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Tailwind', 'Scalar'],
-        estado: 'Lanzado',
+        estado: 'Caso de estudio',
         imagenes: [koliskit1, koliskit2, koliskit3, koliskit4],
         github: '',
-        demo: 'https://api.koliscode.com',
+        demo: '',
         destacado: true,
         caso: {
             rol: 'Diseño, backend y frontend (full-stack)',
@@ -74,7 +70,7 @@ export const proyectos = [
                 { titulo: 'Scalar sobre Swagger UI', detalle: 'Referencia OpenAPI más legible y moderna, con "try it" incluido, para que integrar la API sea autoservicio.' },
             ],
             resultados: [
-                'API pública en producción en api.koliscode.com con documentación autoservicio.',
+                'Estuvo en producción como API pública con documentación autoservicio; hoy se documenta como caso de estudio.',
                 'Base extensible: agregar una utilidad nueva es agregar un módulo, no tocar el núcleo.',
             ],
         },
@@ -86,10 +82,10 @@ export const proyectos = [
         tagline: 'E-commerce llave en mano con checkout real.',
         descripcion: 'Tienda en línea genérica con catálogo, carrito y checkout real con MercadoPago. Panel admin para gestionar inventario, productos y órdenes.',
         stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'MercadoPago'],
-        estado: 'Lanzado',
+        estado: 'Caso de estudio',
         imagenes: [tiendakit1, tiendakit2, tiendakit3, tiendakit4],
         github: '',
-        demo: 'https://tiendakit.koliscode.com',
+        demo: '',
         destacado: true,
         caso: {
             rol: 'Full-stack (storefront + API + panel admin)',
@@ -108,7 +104,7 @@ export const proyectos = [
                 { titulo: 'Confirmar pago por webhook, no por redirect', detalle: 'El estado de la orden depende del webhook de MercadoPago, no de que el usuario vuelva a la página — evita órdenes "pagadas" que nunca se cobraron.' },
             ],
             resultados: [
-                'Demo pública operativa en tiendakit.koliscode.com con checkout real.',
+                'Operó como demo pública con checkout real; hoy se documenta como caso de estudio.',
                 'Plantilla reutilizable: una tienda nueva es configuración + branding, no reescritura.',
             ],
         },
@@ -120,10 +116,10 @@ export const proyectos = [
         tagline: 'Portal inmobiliario para venta de lotes.',
         descripcion: 'Portal inmobiliario para la venta de lotes. Catálogo con filtros, detalle de lote con galería de imágenes y panel de administración completo.',
         stack: ['Angular 21', 'NestJS', 'PostgreSQL', 'Prisma', 'JWT'],
-        estado: 'Lanzado',
+        estado: 'Caso de estudio',
         imagenes: [lotesrb1, lotesrb2, lotesrb3, lotesrb4],
         github: 'https://github.com/KolisCode/lotesRB',
-        demo: 'https://lotesrb.koliscode.com',
+        demo: '',
         caso: {
             rol: 'Full-stack (frontend Angular + API NestJS)',
             periodo: '2025',
@@ -139,7 +135,7 @@ export const proyectos = [
                 { titulo: 'Panel de administración propio', detalle: 'El cliente mantiene el inventario sin depender del desarrollador — publicar un lote es una operación de negocio, no un deploy.' },
             ],
             resultados: [
-                'Portal en producción en lotesrb.koliscode.com.',
+                'Estuvo en producción como portal público; hoy se documenta como caso de estudio.',
                 'Código abierto en GitHub como referencia.',
             ],
         },
@@ -149,11 +145,11 @@ export const proyectos = [
         slug: 'biodont',
         nombre: 'Biodont',
         tagline: 'Sistema de gestión para consultorio odontológico.',
-        descripcion: 'Sistema de gestión para consultorio odontológico. Odontograma digital interactivo, historia clínica, agenda de citas y módulo de finanzas.',
+        descripcion: 'Sistema de gestión para consultorio odontológico, en producción como aplicación web. Odontograma y periodontograma digitales, historia clínica con atenciones firmadas, agenda, cotizaciones y cartera.',
         stack: ['Angular', 'Node.js', 'Express', 'Prisma', 'SQLite'],
-        estado: 'Lanzado',
-        imagenes: [biodont1, biodont2, biodont3, biodont4],
-        github: 'https://github.com/KolisCode/Biodont',
+        estado: 'En producción',
+        imagenes: [biodont1, biodont2, biodont3, biodont4, biodont5, biodont6, biodont7, biodont8, biodont9],
+        github: '', // repo privado (404 público, comprobado 2026-11-30)
         demo: '',
         caso: {
             rol: 'Full-stack (frontend + API + componente odontograma)',
@@ -171,38 +167,8 @@ export const proyectos = [
                 { titulo: 'Sin demo pública, por diseño', detalle: 'Es un sistema clínico con datos reales de pacientes; se muestra por capturas, no con un entorno abierto.' },
             ],
             resultados: [
-                'Sistema clínico en uso real.',
+                'Sistema clínico en producción y en uso diario, servido como aplicación web.',
                 'Componente odontograma reutilizable, publicado como repositorio propio.',
-            ],
-        },
-    },
-    {
-        id: 5,
-        slug: 'coreframe',
-        nombre: 'CoreFrame',
-        tagline: 'Sitio del estudio de desarrollo CoreFrame.',
-        descripcion: 'Sitio del estudio de desarrollo CoreFrame: presentación del equipo, portafolio de proyectos con carrusel y formulario de contacto directo. Renderizado en servidor con Next.js.',
-        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind'],
-        estado: 'Lanzado',
-        imagenes: [coreframe1, coreframe2, coreframe3, coreframe4],
-        github: '',
-        demo: 'https://coreframe.koliscode.com',
-        caso: {
-            rol: 'Diseño y desarrollo del sitio',
-            periodo: '2025',
-            resumen: 'Sitio institucional de CoreFrame, un estudio de desarrollo: presentación del equipo, portafolio con carrusel y contacto directo, renderizado en servidor para SEO.',
-            problema: 'Un estudio necesita una presencia que transmita solidez y facilite el primer contacto, con buen posicionamiento en buscadores desde el día uno.',
-            solucion: 'Sitio en Next.js con renderizado en servidor, tipado en TypeScript y estilos con Tailwind, enfocado en carga rápida, SEO y un formulario de contacto que llega directo al estudio.',
-            arquitectura: [
-                'Next.js con SSR para que el contenido sea indexable y cargue rápido.',
-                'TypeScript en todo el proyecto para seguridad de tipos.',
-                'Tailwind para un sistema visual consistente.',
-            ],
-            decisiones: [
-                { titulo: 'SSR para SEO', detalle: 'Un sitio de estudio vive de ser encontrado; el renderizado en servidor asegura que los buscadores vean el contenido completo.' },
-            ],
-            resultados: [
-                'Sitio en producción en coreframe.koliscode.com.',
             ],
         },
     },
@@ -240,67 +206,16 @@ export const proyectos = [
             ],
         },
     },
-    {
-        id: 7,
-        slug: 'metriboard',
-        nombre: 'Metriboard',
-        tagline: 'Dashboard de métricas sobre una API NestJS.',
-        descripcion: 'Panel de métricas: agrega datos de negocio y los expone como indicadores y visualizaciones a través de una API NestJS con Prisma.',
-        stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js'],
-        estado: 'En desarrollo',
-        imagenes: [],
-        github: 'https://github.com/KolisCode/metriboard',
-        demo: '',
-        caso: {
-            rol: 'Full-stack (API de métricas + dashboard)',
-            periodo: '2025 – actual',
-            resumen: 'Un tablero para ver la salud de un negocio de un vistazo: la API agrega datos crudos en indicadores y los sirve a un dashboard con visualizaciones.',
-            problema: 'Los datos de negocio suelen estar dispersos y sin una vista unificada. Sin un tablero, decidir se vuelve anecdótico en lugar de estar respaldado por métricas.',
-            solucion: 'Una API NestJS que centraliza y agrega los datos en métricas, expuestas a un frontend que las presenta como indicadores y gráficos legibles.',
-            arquitectura: [
-                'API NestJS (metriboard-api) + Prisma para modelar y agregar métricas.',
-                'Endpoints por indicador, pensados para alimentar visualizaciones.',
-                'Frontend de dashboard que consume la API y renderiza KPIs y gráficos.',
-            ],
-            decisiones: [
-                { titulo: 'Agregación en el backend', detalle: 'Las métricas se calculan del lado del servidor para que el frontend solo pinte — resultados consistentes sin importar el cliente.' },
-            ],
-            resultados: [
-                'API de métricas en desarrollo, código en GitHub.',
-            ],
-        },
-    },
-    {
-        id: 8,
-        slug: 'dentalsaas',
-        nombre: 'DentalSaaS',
-        tagline: 'La versión SaaS multi-consultorio de la gestión dental.',
-        descripcion: 'Plataforma SaaS de gestión odontológica pensada para múltiples consultorios: evoluciona la idea de Biodont hacia un producto multi-tenant.',
-        stack: ['NestJS', 'Angular', 'Prisma', 'PostgreSQL', 'Redis'],
-        estado: 'En desarrollo',
-        imagenes: [dentalsaas1, dentalsaas2, dentalsaas3],
-        github: '',
-        demo: '',
-        caso: {
-            rol: 'Arquitectura y desarrollo',
-            periodo: '2025 – actual',
-            resumen: 'El salto de Biodont (un consultorio) a producto: una plataforma SaaS donde varios consultorios operan aislados sobre la misma base, cada uno con sus datos y usuarios.',
-            problema: 'Biodont resuelve un consultorio, pero replicarlo por cliente no escala. Un producto SaaS necesita servir a muchos consultorios desde un solo despliegue, sin que los datos de uno se crucen con los de otro.',
-            solucion: 'Rediseñé el modelo de datos alrededor de multi-tenancy: cada consultorio es un tenant con sus pacientes, agenda y finanzas aislados, sobre una base y un despliegue compartidos.',
-            arquitectura: [
-                'Modelo de datos multi-tenant (Prisma/PostgreSQL) con aislamiento por consultorio.',
-                'Núcleo de dominio heredado de la experiencia con Biodont (historia clínica, agenda, finanzas).',
-                'Frontend de gestión pensado para operar varios consultorios.',
-            ],
-            decisiones: [
-                { titulo: 'Multi-tenant desde el modelo de datos', detalle: 'El aislamiento entre consultorios se diseña en el esquema, no como parche posterior — es la decisión que define un SaaS.' },
-                { titulo: 'Aprovechar el dominio de Biodont', detalle: 'La lógica clínica ya validada en Biodont se reusa; el trabajo nuevo es la capa de tenancy y producto.' },
-            ],
-            resultados: [
-                'Producto SaaS en desarrollo; evolución directa de Biodont.',
-            ],
-        },
-    },
 ]
+
+/** Estados posibles, en el orden en que se listan en el home. */
+export const ESTADOS = ['En producción', 'En desarrollo', 'Caso de estudio']
+
+/** Clave corta para clases CSS y filtros: live | dev | case */
+export const estadoKey = (estado) =>
+    estado === 'En producción' ? 'live' : estado === 'En desarrollo' ? 'dev' : 'case'
+
+/** Lista ordenada por estado (producción → desarrollo → caso), estable dentro de cada grupo. */
+export const proyectos = [...lista].sort((a, b) => ESTADOS.indexOf(a.estado) - ESTADOS.indexOf(b.estado))
 
 export const getProyecto = (slug) => proyectos.find((p) => p.slug === slug)

@@ -61,7 +61,7 @@
 
 .detalle__badge--en-desarrollo {
   color: var(--color-accent);
-  border-color: rgba(251, 191, 36, 0.35);
+  border-color: rgba(212, 243, 106, 0.35);
   background: var(--color-accent-dim);
 }
 
@@ -141,7 +141,7 @@
   gap: 0.5rem;
   min-height: 320px;
   background:
-    repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(251, 191, 36, 0.03) 14px, rgba(251, 191, 36, 0.03) 28px),
+    repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(212, 243, 106, 0.03) 14px, rgba(212, 243, 106, 0.03) 28px),
     var(--color-surface);
 }
 
@@ -360,3 +360,63 @@
     max-width: 48%;
   }
 }
+
+/* ── Rediseño "Campo de flujo" (nov-2026): títulos en serif, etiquetas en sans ── */
+.detalle__title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.detalle__back,
+.detalle__link,
+.detalle__navdir,
+.detalle__badge {
+  font-family: var(--font-sans);
+}
+
+.detalle__metalabel {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.detalle__h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.detalle__h2::before,
+.detalle__h2::after {
+  display: none;
+}
+
+.detalle__badge {
+  --c: var(--color-case);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6d5cf;
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.detalle__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+
+.detalle__badge--live { --c: var(--color-live); }
+.detalle__badge--dev { --c: var(--color-dev); }

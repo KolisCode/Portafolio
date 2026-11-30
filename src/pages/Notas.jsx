@@ -8,7 +8,7 @@ function Notas() {
 
   return (
     <section className="section notas">
-      <p className="section__label">notas</p>
+      <p className="section__label">Notas</p>
       <h2 className="section__title">Notas técnicas</h2>
       <p className="notas__intro">
         Decisiones de ingeniería detrás de los proyectos: por qué elegí lo que elegí,

@@ -40,7 +40,7 @@ const categorias = [
 function Stack() {
   return (
     <section id="stack" className="section stack">
-      <p className="section__label">stack</p>
+      <p className="section__label">Stack</p>
       <h2 className="section__title">Tecnologías que uso</h2>
 
       <div className="stack__grid">

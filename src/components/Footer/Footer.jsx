@@ -14,7 +14,7 @@ function Footer() {
         </div>
 
         <p className="footer__copy">
-          © {year} Jhohan Bustamante — Hecho con React + Vite
+          © {year} Jhohan Bustamante · Hecho con React y un poco de canvas
         </p>
 
         <div className="footer__links">

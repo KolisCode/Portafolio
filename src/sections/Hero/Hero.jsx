@@ -1,65 +1,43 @@
 import './Hero.css';
-import { useTypewriter } from '../../hooks/useTypewriter.js';
+import FlowField from '../../components/FlowField/FlowField.jsx';
+import CtaButton from '../../components/CtaButton/CtaButton.jsx';
 
-const PHRASES = [
-  '// full-stack developer · Colombia',
-  '// angular + nestjs + react',
-  '// disponible para proyectos',
+const LINEAS = [
+  'Ingeniería de software',
+  <>e <em>IA aplicada</em>, de la idea</>,
+  'a producción.',
 ];
 
 function Hero() {
-  const typed = useTypewriter(PHRASES);
-
   return (
-    <section id="hero" className="hero-wrapper">
-      <div className="hero">
-        <div className="hero__content">
+    <section id="hero" className="hero">
+      <FlowField className="hero__canvas" />
+      <div className="hero__shade" aria-hidden="true" />
 
-          <div className="hero__available">
-            <span className="hero__available-dot" />
-            Disponible para proyectos
-          </div>
-
-          <div className="hero__terminal">
-            <div className="hero__terminal-bar">
-              <span className="hero__dot hero__dot--red" />
-              <span className="hero__dot hero__dot--yellow" />
-              <span className="hero__dot hero__dot--green" />
-              <span className="hero__terminal-title">~/koliscode</span>
-            </div>
-            <div className="hero__terminal-body">
-              <p className="hero__prompt">
-                <span className="hero__prompt-symbol">$</span> whoami
-              </p>
-              <h1 className="hero__name">KolisCode<span className="hero__cursor" /></h1>
-              <p className="hero__comment">
-                {typed}<span className="hero__typed-cursor">|</span>
-              </p>
-            </div>
-          </div>
-
-          <p className="hero__description">
-            Construyo aplicaciones web completas — de la base de datos a la interfaz.
-            Angular, NestJS, React, Node.js. Proyectos reales, código limpio.
-          </p>
-
-          <div className="hero__actions">
-            <a href="#proyectos" className="btn btn--primary">Ver proyectos</a>
-            <a
-              href="https://github.com/KolisCode"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline"
-            >
-              github.com/KolisCode
-            </a>
-          </div>
-
+      <div className="hero__inner">
+        <p className="hero__kicker">Jhohan Bustamante · KolisCode</p>
+        <h1 className="hero__title">
+          {LINEAS.map((l, i) => (
+            <span key={i} className="mask hero__line" style={{ '--d': `${0.15 + i * 0.12}s` }}>
+              <span>{l}{' '}</span>
+            </span>
+          ))}
+        </h1>
+        <p className="hero__lead">
+          Desarrollador full-stack en Colombia. Diseño APIs, productos web y agentes de IA
+          que la gente usa todos los días, de la base de datos al despliegue.
+        </p>
+        <div className="hero__cta">
+          <CtaButton to="/#contacto">Hablemos de tu proyecto</CtaButton>
+          <span className="hero__avail">
+            <i aria-hidden="true" /> Disponible para proyectos nuevos
+          </span>
         </div>
       </div>
 
-      <a href="#proyectos" className="hero__scroll" aria-label="Ir a proyectos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <a href="#proyectos" className="hero__scroll">
+        <span>Trabajo seleccionado</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
       </a>

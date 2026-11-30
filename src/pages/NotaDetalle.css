@@ -217,3 +217,15 @@
 .nota-detalle__navlink:hover span {
   transform: translateX(3px);
 }
+
+/* ── Rediseño "Campo de flujo" (nov-2026) ── */
+.nota-detalle__title,
+.prose h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.nota-detalle__back {
+  font-family: var(--font-sans);
+}

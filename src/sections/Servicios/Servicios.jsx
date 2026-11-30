@@ -35,7 +35,7 @@ const servicios = [
   {
     titulo: 'Dashboards y datos',
     descripcion: 'Tableros de métricas e indicadores para decidir con datos: la información agregada en el backend y presentada de forma clara.',
-    ejemplo: { nombre: 'Metriboard', slug: 'metriboard' },
+    ejemplo: null,
     icon: IconChart,
   },
 ];
@@ -43,7 +43,7 @@ const servicios = [
 function Servicios() {
   return (
     <section id="servicios" className="section servicios">
-      <p className="section__label">servicios</p>
+      <p className="section__label">Servicios</p>
       <h2 className="section__title">Lo que puedo construir para ti</h2>
 
       <div className="servicios__grid">

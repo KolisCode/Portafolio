@@ -28,17 +28,25 @@ Live en: **https://koliscode.com**
 > real en la sección Deploy). Limitación conocida: rutas inexistentes devuelven HTTP 200
 > con el `NotFound` montado (soft 404, inherente al fallback).
 
-## Paleta de marca (KolisCode)
+## Diseño "Campo de flujo" (rediseño nov-2026, rama `rediseno/campo-de-flujo`)
+
+Serio y sobrio; la riqueza viene del **movimiento**, no de ilustraciones (el dueño rechazó
+caricatura/mascotas y el enfoque GIS). Hero con canvas de partículas (`components/FlowField`)
+que se arremolinan en lima bajo el cursor; títulos en Fraunces 300 que se revelan por líneas
+(`.mask`); CTA magnético (`components/CtaButton`); proyectos como lista editorial con filtros
+por estado y vista previa que sigue al cursor. Todo respeta `prefers-reduced-motion`.
 
 | Variable | Valor | Uso |
 |---|---|---|
-| `--color-bg` | `#0f0800` | Fondo global |
-| `--color-surface` | `#1a0c00` | Cards, Navbar, Footer |
-| `--color-surface-2` | `#231400` | Terminal bars, chips |
-| `--color-accent` | `#fbbf24` | Ámbar dorado — acento principal |
-| `--color-text` | `#ffedd5` | Texto principal |
-| `--color-text-muted` | `#9a7a5a` | Texto secundario |
-| `--color-border` | `rgba(251,191,36,0.1)` | Bordes sutiles |
+| `--color-bg` | `#0b0c0d` | Fondo global |
+| `--color-surface` / `-2` | `#131416` / `#1a1b1e` | Paneles |
+| `--color-text` | `#ecebe6` | Texto principal |
+| `--color-text-muted` / `-dim` | `#9b9a94` / `#6e6d68` | Secundario |
+| `--color-accent` | `#d4f36a` | Lima — único acento |
+| `--color-live` / `-dev` / `-case` | verde / ámbar / gris | Punto de estado de proyecto |
+| `--font-serif` | Fraunces | Títulos |
+
+El mark/favicon se recoloreó a la paleta nueva. ⚠️ `public/og-image.png` sigue con la paleta ámbar vieja.
 
 ## Estructura
 
@@ -61,9 +69,8 @@ src/
 │   └── proyectos/                 ← TODAS las capturas en WebP q82 (convención: nombre-{1-4}.webp)
 │       ├── tiendakit-{1-4}.webp
 │       ├── lotesrb-{1-4}.webp
-│       ├── biodont-{1-4}.webp
+│       ├── biodont-{1-9}.webp     ← recapturadas 2026-11-30 de la instancia SINTÉTICA local (:3990), nunca de producción
 │       ├── koliskit-{1-4}.webp    ← recapturadas 2026-07-02 de la landing live (tools nuevas visibles)
-│       └── coreframe-{1-4}.webp   ← tomadas con Playwright de coreframe.koliscode.com (1440×900)
 ├── components/
 │   ├── Layout/                    ← shell: Navbar + <Outlet> + Footer + scroll-a-hash/tope por ruta
 │   ├── Navbar/                    ← route-aware: links van a `/#seccion`; active section solo en home
@@ -115,7 +122,7 @@ TiendaKit, multi-tenant/DentalSaaS).
 |---|---|---|
 | `#hero` | Hero | ✅ Terminal, badge verde, typewriter 3 frases, scroll arrow |
 | `#servicios` | Servicios | ✅ 6 servicios (web, e-commerce, APIs, SaaS, IA, dashboards); cada card enlaza a un proyecto de ejemplo |
-| `#proyectos` | Proyectos | ✅ 8 proyectos; cada card enlaza a su caso de estudio (`Ver caso →`) |
+| `#proyectos` | Proyectos | ✅ 5 proyectos en lista editorial con filtros por estado; cada fila enlaza a su caso |
 | `#stack` | Stack | ✅ 14 tecnologías con íconos SVG |
 | `#sobre-mi` | SobreMi | ✅ Bio + JSON panel + stats |
 | `#notas-preview` | NotasPreview | ✅ Teaser "Del blog": 2 notas recientes + enlace a `/notas` |
@@ -127,28 +134,28 @@ arquitectura · decisiones · resultados + nav anterior/siguiente.
 
 ## Proyectos en data/proyectos.js
 
-8 proyectos (orden = orden en el home). Campos de card:
+5 proyectos (el home los ordena por estado). Campos de card:
 - `id`, `slug`, `nombre`, `tagline`, `descripcion`, `stack[]`
-- `estado`: `'Lanzado'` | `'En desarrollo'`
+- `estado`: `'En producción'` | `'En desarrollo'` | `'Caso de estudio'` (helper `estadoKey` → live/dev/case;
+  `proyectos` se exporta ordenado por estado). Desde el 2026-10-04 (D-230) solo Biodont está en producción:
+  KolisKit, TiendaKit, LotesRB y CoreFrame pasaron a *Caso de estudio* y perdieron su `demo`
 - `imagenes`: imports desde `../assets/proyectos/` (vacío → placeholder de marca)
 - `github`, `demo`: URLs o `''`; `destacado`: bool (opcional)
 
-Campo `caso` (caso de estudio, opcional pero presente en los 8):
+Campo `caso` (caso de estudio, opcional pero presente en los 5):
 `{ rol, periodo, resumen, problema, solucion, arquitectura[], decisiones[{titulo,detalle}], resultados[] }`
 La página degrada con gracia si falta cualquier bloque. Helper `getProyecto(slug)`.
 
-**Los 8:** KolisKit, TiendaKit, LotesRB, Biodont, CoreFrame, **GeoAgent**, **DentalSaaS**
-(con capturas) · Metriboard (placeholder de marca). ⚠️ **GeoAgent es proyecto propio de
+**Los 5** (orden en el home = por estado): Biodont (en producción) · **GeoAgent** (en desarrollo) ·
+KolisKit, TiendaKit, LotesRB (caso de estudio). ⚠️ **GeoAgent es proyecto propio de
 KolisCode** — nunca atribuirlo a GeoGeeks/semillero/Esri. Sus capturas (`geoagent-1..3`) se
 tomaron del frontend local **recortando la franja superior** que muestra "GeoGeeks · Esri
 Colombia" (branding a revisar en la propia app).
 
-**DentalSaaS** (`dentalsaas-1..3`): capturadas del frontend Angular local (marca "Raíz") tras
-`db:up` + migrate + seed (`admin@demo.dentalsaas.co` / `Demo123456!`): dashboard, odontograma FDI
-de un paciente, y lista de pacientes. Stack real confirmado: NestJS + Angular + Prisma + PostgreSQL
-+ Redis. **Metriboard** sigue con placeholder: su frontend es un esqueleto (dashboard con KPIs
-hardcodeados en "—", sin fetch a la API; otras rutas 404), así que no hay UI real que capturar
-todavía aunque su API+seed sí funcionen.
+**Retirados el 2026-11-30** por decisión del dueño (rediseño): **CoreFrame**, **Metriboard** y
+**DentalSaaS** — fuera de `proyectos.js`, del sitemap y del ejemplo de Servicios; sus capturas se
+borraron con `git rm` (recuperables del historial). La nota del blog sobre multi-tenant sigue
+mencionando DentalSaaS en el texto, sin enlace.
 
 Para agregar un proyecto nuevo:
 1. (Opcional) capturas en `src/assets/proyectos/nombre-{1-4}.webp` + imports en `proyectos.js`

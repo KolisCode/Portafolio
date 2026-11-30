@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import './ProyectoDetalle.css'
-import { proyectos, getProyecto } from '../data/proyectos.js'
+import { proyectos, getProyecto, estadoKey } from '../data/proyectos.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
 import Carrusel from '../components/Carrusel/Carrusel.jsx'
 import Lightbox from '../components/Lightbox/Lightbox.jsx'
 
-const estadoSlug = (estado) => estado.toLowerCase().replace(/\s+/g, '-')
 
 function ProyectoDetalle() {
   const { slug } = useParams()
@@ -41,7 +40,7 @@ function ProyectoDetalle() {
         <header className="detalle__header">
           <div className="detalle__titlerow">
             <h1 className="detalle__title">{nombre}</h1>
-            <span className={`detalle__badge detalle__badge--${estadoSlug(estado)}`}>{estado}</span>
+            <span className={`detalle__badge detalle__badge--${estadoKey(estado)}`}>{estado}</span>
           </div>
           <p className="detalle__tagline">{tagline || descripcion}</p>
 

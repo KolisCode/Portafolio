@@ -2,14 +2,14 @@ import './SobreMi.css';
 
 const stats = [
   { valor: '3+', label: 'años desarrollando' },
-  { valor: '5+', label: 'proyectos en producción' },
+  { valor: '5+', label: 'proyectos construidos' },
   { valor: 'Full', label: 'stack — del back al front' },
 ];
 
 function SobreMi() {
   return (
     <section id="sobre-mi" className="section sobre-mi">
-      <p className="section__label">sobre mí</p>
+      <p className="section__label">Sobre mí</p>
       <h2 className="section__title">Quién está detrás del código</h2>
 
       <div className="sobre-mi__layout">

@@ -1,111 +1,148 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Proyectos.css';
-import { proyectos } from '../../data/proyectos.js';
-import Lightbox from '../../components/Lightbox/Lightbox.jsx';
-import Carrusel from '../../components/Carrusel/Carrusel.jsx';
+import { proyectos, estadoKey } from '../../data/proyectos.js';
+import { ArrowIcon } from '../../components/CtaButton/CtaButton.jsx';
 
-const estadoSlug = (estado) => estado.toLowerCase().replace(/\s+/g, '-');
+const FILTROS = [
+  { key: 'all', label: 'Todos' },
+  { key: 'live', label: 'En producción' },
+  { key: 'dev', label: 'En desarrollo' },
+  { key: 'case', label: 'Casos de estudio' },
+];
 
 function Proyectos() {
-  const [lightbox, setLightbox] = useState(null); // { imagenes, idx, alt }
+  const [filtro, setFiltro] = useState('all');
+  const [hover, setHover] = useState(null);
+  const filtrosRef = useRef(null);
+  const indRef = useRef(null);
+  const listRef = useRef(null);
+  const prevRef = useRef(null);
+  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+
+  const visibles = proyectos.filter((p) => filtro === 'all' || estadoKey(p.estado) === filtro);
+  const cuenta = (k) => (k === 'all' ? proyectos.length : proyectos.filter((p) => estadoKey(p.estado) === k).length);
+
+  // Indicador deslizante bajo el filtro activo
+  useLayoutEffect(() => {
+    const move = () => {
+      const btn = filtrosRef.current?.querySelector('[aria-pressed="true"]');
+      const ind = indRef.current;
+      if (!btn || !ind) return;
+      ind.style.width = `${btn.offsetWidth}px`;
+      ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+    };
+    move();
+    window.addEventListener('resize', move);
+    return () => window.removeEventListener('resize', move);
+  }, [filtro]);
+
+  // Vista previa que sigue al cursor con inercia (solo con puntero fino)
+  useEffect(() => {
+    const list = listRef.current;
+    const pv = prevRef.current;
+    if (!list || !pv || window.matchMedia('(pointer: coarse)').matches) return;
+    const p = pos.current;
+    let raf = 0;
+    const tick = () => {
+      p.x += (p.tx - p.x) * 0.1;
+      p.y += (p.ty - p.y) * 0.1;
+      const rot = Math.max(-6, Math.min(6, (p.tx - p.x) * 0.03));
+      pv.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${rot}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e) => {
+      const r = list.getBoundingClientRect();
+      p.tx = Math.min(r.width - 380, e.clientX - r.left + 40);
+      p.ty = e.clientY - r.top - 130;
+      if (!raf) {
+        p.x = p.tx;
+        p.y = p.ty;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const onLeave = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    list.addEventListener('pointermove', onMove);
+    list.addEventListener('pointerleave', onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      list.removeEventListener('pointermove', onMove);
+      list.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  const activo = hover != null ? proyectos.find((p) => p.slug === hover) : null;
 
   return (
     <section id="proyectos" className="section proyectos">
-      <p className="section__label">proyectos</p>
-      <h2 className="section__title">Cosas que construí</h2>
+      <div className="proyectos__head">
+        <div>
+          <p className="section__label">Proyectos</p>
+          <h2 className="proyectos__title">
+            Trabajo seleccionado<sup>{String(visibles.length).padStart(2, '0')}</sup>
+          </h2>
+        </div>
 
-      <div className="proyectos__grid">
-        {proyectos.map((p) => (
-          <article key={p.id} className="proyecto__card">
-
-            {p.imagenes.length > 0 ? (
-              <Carrusel
-                imagenes={p.imagenes}
-                nombre={p.nombre}
-                onOpen={(imgs, idx, alt) => setLightbox({ imagenes: imgs, initialIdx: idx, alt })}
-              />
-            ) : (
-              <div className="proyecto__imagen proyecto__imagen--placeholder">
-                <PlaceholderIcon />
-              </div>
-            )}
-
-            <div className="proyecto__body">
-              <div className="proyecto__card-header">
-                <h3 className="proyecto__nombre">
-                  <Link to={`/proyectos/${p.slug}`} className="proyecto__nombre-link">{p.nombre}</Link>
-                </h3>
-                <span className={`proyecto__badge proyecto__badge--${estadoSlug(p.estado)}`}>
-                  {p.estado}
-                </span>
-              </div>
-
-              <p className="proyecto__descripcion">{p.descripcion}</p>
-
-              <div className="proyecto__stack">
-                {p.stack.map((tech) => (
-                  <span key={tech} className="proyecto__tech">{tech}</span>
-                ))}
-              </div>
-
-              <div className="proyecto__links">
-                <Link to={`/proyectos/${p.slug}`} className="proyecto__link proyecto__link--caso">
-                  Ver caso <span aria-hidden="true">→</span>
-                </Link>
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="proyecto__link">
-                    <GithubIcon /> Código
-                  </a>
-                )}
-                {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="proyecto__link">
-                    <ExternalIcon /> Demo
-                  </a>
-                )}
-              </div>
-            </div>
-
-          </article>
-        ))}
+        <div className="proyectos__filtros" ref={filtrosRef} role="group" aria-label="Filtrar proyectos por estado">
+          <span className="proyectos__ind" ref={indRef} aria-hidden="true" />
+          {FILTROS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              aria-pressed={filtro === f.key}
+              onClick={() => setFiltro(f.key)}
+              disabled={cuenta(f.key) === 0}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {lightbox && (
-        <Lightbox
-          imagenes={lightbox.imagenes}
-          initialIdx={lightbox.initialIdx}
-          alt={lightbox.alt}
-          onClose={() => setLightbox(null)}
-        />
-      )}
+      <div className="proyectos__wrap" ref={listRef}>
+      <ul className="proyectos__lista">
+        {visibles.map((p, i) => (
+          <li key={`${filtro}-${p.slug}`} className="proyecto" style={{ '--e': `${i * 0.07}s` }}>
+            <Link
+              to={`/proyectos/${p.slug}`}
+              className="proyecto__link"
+              onMouseEnter={() => setHover(p.slug)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(p.slug)}
+              onBlur={() => setHover(null)}
+            >
+              <span className="proyecto__n">{String(proyectos.indexOf(p) + 1).padStart(2, '0')}</span>
+              <h3 className="proyecto__nombre">{p.nombre}</h3>
+              <div className="proyecto__info">
+                <p className="proyecto__tagline">{p.tagline}</p>
+                <div className="proyecto__chips">
+                  {p.stack.slice(0, 4).map((t) => <span key={t}>{t}</span>)}
+                </div>
+              </div>
+              <span className={`proyecto__estado proyecto__estado--${estadoKey(p.estado)}`}>{p.estado}</span>
+              <span className="proyecto__go" aria-hidden="true"><ArrowIcon /></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+        <div className={`proyectos__prev${activo ? ' is-on' : ''}`} ref={prevRef} aria-hidden="true">
+          <div className="proyectos__prev-bar">
+            <i /><i /><i />
+            <span>{activo ? `${activo.slug} · ${activo.estado.toLowerCase()}` : ''}</span>
+          </div>
+          <div className="proyectos__prev-body">
+            {activo?.imagenes?.[0] ? (
+              <img src={activo.imagenes[0]} alt="" />
+            ) : (
+              <div className="proyectos__prev-ph"><b>{activo?.nombre}</b></div>
+            )}
+          </div>
+        </div>
+      </div>
     </section>
-  );
-}
-
-function PlaceholderIcon() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18M9 21V9" />
-    </svg>
-  );
-}
-
-function GithubIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
   );
 }
 
