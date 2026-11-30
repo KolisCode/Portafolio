@@ -48,7 +48,7 @@ function SobreMi() {
   "disponible": true
 }`}</pre>
 
-          <div className="sobre-mi__stats">
+          <div className="sobre-mi__stats stagger">
             {stats.map(({ valor, label }) => (
               <div key={label} className="sobre-mi__stat">
                 <span className="sobre-mi__stat-valor">{valor}</span>

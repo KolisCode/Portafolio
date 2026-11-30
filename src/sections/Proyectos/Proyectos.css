@@ -230,18 +230,18 @@
   top: 0;
   left: 0;
   z-index: 3;
-  width: 380px;
+  width: 420px;
   pointer-events: none;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #16181a;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 30px 60px -20px #000;
-  clip-path: inset(50% 50% 50% 50% round 10px);
+  box-shadow: 0 30px 70px -20px #000, 0 0 0 1px rgba(212, 243, 106, 0.05);
+  clip-path: inset(50% 50% 50% 50% round 12px);
   transition: clip-path 0.6s var(--ease-out);
 }
 
-.proyectos__prev.is-on { clip-path: inset(0 0 0 0 round 10px); }
+.proyectos__prev.is-on { clip-path: inset(0 0 0 0 round 12px); }
 
 .proyectos__prev-bar {
   display: flex;
@@ -263,16 +263,88 @@
 .proyectos__prev-bar span { margin-left: 8px; }
 
 .proyectos__prev-body {
-  height: 224px;
+  position: relative;
+  height: 262px;
   overflow: hidden;
+  background: #0f1011;
 }
 
+/* capturas apiladas: la actual entra con fundido y un acercamiento lento */
 .proyectos__prev-body img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
   display: block;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.6s var(--ease-out), transform 2.4s var(--ease-out);
+}
+
+.proyectos__prev-body img.is-cur {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* pie con nombre y tagline sobre un degradado */
+.proyectos__prev-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding: 40px 16px 18px;
+  background: linear-gradient(180deg, transparent, rgba(11, 12, 13, 0.92) 70%);
+}
+
+.proyectos__prev-cap b {
+  font: 300 1.5rem/1 var(--font-serif);
+  color: #fff;
+}
+
+.proyectos__prev-cap span {
+  font-size: 0.8rem;
+  color: #b3b2ac;
+}
+
+/* barras de progreso estilo historias */
+.proyectos__prev-prog {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+}
+
+.proyectos__prev-prog i {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.proyectos__prev-prog i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.proyectos__prev-prog i.is-done::after { transform: scaleX(1); }
+.proyectos__prev-prog i.is-cur::after { animation: prevProg 1.6s linear forwards; }
+
+@keyframes prevProg {
+  to { transform: scaleX(1); }
 }
 
 .proyectos__prev-ph {

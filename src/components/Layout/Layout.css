@@ -21,3 +21,15 @@
     animation: none;
   }
 }
+
+/* Fondo ambiental: canvas fijo detrás de todo el contenido */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* el pie de página sigue opaco: el fondo vivo termina con el contenido */

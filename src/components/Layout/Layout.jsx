@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import './Layout.css'
 import Navbar from '../Navbar/Navbar.jsx'
 import Footer from '../Footer/Footer.jsx'
+import FlowField from '../FlowField/FlowField.jsx'
 
 /**
  * Shell común de todas las páginas: Navbar + contenido enrutado + Footer.
@@ -26,6 +27,8 @@ function Layout() {
 
   return (
     <>
+      {/* fondo vivo y tenue de todo el sitio (el hero del inicio pinta el suyo encima) */}
+      <FlowField preset="ambient" className="ambient-bg" />
       <header><Navbar /></header>
       <main>
         {/* key={pathname}: remonta y reproduce la transición solo al cambiar de página. */}

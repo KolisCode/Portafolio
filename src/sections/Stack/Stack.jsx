@@ -43,7 +43,7 @@ function Stack() {
       <p className="section__label">Stack</p>
       <h2 className="section__title">Tecnologías que uso</h2>
 
-      <div className="stack__grid">
+      <div className="stack__grid stagger">
         {categorias.map((cat) => (
           <div key={cat.label} className="stack__categoria">
             <p className="stack__categoria-label">{cat.label}</p>

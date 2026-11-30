@@ -18,7 +18,7 @@ function NotasPreview() {
         </Link>
       </div>
 
-      <div className="notas-preview__grid">
+      <div className="notas-preview__grid stagger">
         {recientes.map((n) => (
           <Link key={n.slug} to={`/notas/${n.slug}`} className="notas-preview__card">
             <div className="notas-preview__meta">

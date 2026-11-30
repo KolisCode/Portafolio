@@ -4,6 +4,9 @@ import './Proyectos.css';
 import { proyectos, estadoKey } from '../../data/proyectos.js';
 import { ArrowIcon } from '../../components/CtaButton/CtaButton.jsx';
 
+const MAX_FOTOS = 4;   // capturas que recorre la vista previa
+const SLIDE_MS = 1600; // tiempo por captura
+
 const FILTROS = [
   { key: 'all', label: 'Todos' },
   { key: 'live', label: 'En producción' },
@@ -53,8 +56,8 @@ function Proyectos() {
     };
     const onMove = (e) => {
       const r = list.getBoundingClientRect();
-      p.tx = Math.min(r.width - 380, e.clientX - r.left + 40);
-      p.ty = e.clientY - r.top - 130;
+      p.tx = Math.min(r.width - 430, e.clientX - r.left + 40);
+      p.ty = Math.max(-40, e.clientY - r.top - 150);
       if (!raf) {
         p.x = p.tx;
         p.y = p.ty;
@@ -75,6 +78,40 @@ function Proyectos() {
   }, []);
 
   const activo = hover != null ? proyectos.find((p) => p.slug === hover) : null;
+
+  // Lo que se ve en la vista previa: el proyecto activo o, mientras se cierra, el último.
+  const [visto, setVisto] = useState(null);
+  const [slide, setSlide] = useState(0);
+  if (activo && activo !== visto) {
+    setVisto(activo);
+    setSlide(0);
+  }
+  const fotos = (visto?.imagenes ?? []).slice(0, MAX_FOTOS);
+
+  // Mientras el cursor está sobre un proyecto, la vista previa recorre sus capturas.
+  useEffect(() => {
+    if (!activo || fotos.length < 2) return;
+    const id = setInterval(() => setSlide((i) => (i + 1) % fotos.length), SLIDE_MS);
+    return () => clearInterval(id);
+  }, [activo, fotos.length]);
+
+  // Precarga las capturas de la vista previa cuando la sección se acerca a la pantalla,
+  // para que el primer hover no muestre el recuadro vacío mientras baja la imagen.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      proyectos.forEach((p) => p.imagenes.slice(0, MAX_FOTOS).forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      }));
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section id="proyectos" className="section proyectos">
@@ -131,13 +168,34 @@ function Proyectos() {
         <div className={`proyectos__prev${activo ? ' is-on' : ''}`} ref={prevRef} aria-hidden="true">
           <div className="proyectos__prev-bar">
             <i /><i /><i />
-            <span>{activo ? `${activo.slug} · ${activo.estado.toLowerCase()}` : ''}</span>
+            <span>{visto ? `${visto.slug} · ${visto.estado.toLowerCase()}` : ''}</span>
           </div>
           <div className="proyectos__prev-body">
-            {activo?.imagenes?.[0] ? (
-              <img src={activo.imagenes[0]} alt="" />
+            {visto && fotos.length > 0 ? (
+              fotos.map((src, i) => (
+                <img
+                  key={`${visto.slug}-${i}`}
+                  src={src}
+                  alt=""
+                  className={i === slide ? 'is-cur' : ''}
+                  decoding="async"
+                />
+              ))
             ) : (
-              <div className="proyectos__prev-ph"><b>{activo?.nombre}</b></div>
+              <div className="proyectos__prev-ph"><b>{visto?.nombre}</b></div>
+            )}
+            {visto && (
+              <div className="proyectos__prev-cap">
+                <b>{visto.nombre}</b>
+                <span>{visto.tagline}</span>
+              </div>
+            )}
+            {fotos.length > 1 && (
+              <div className="proyectos__prev-prog" key={`${visto?.slug}-${slide}`}>
+                {fotos.map((_, i) => (
+                  <i key={i} className={i < slide ? 'is-done' : i === slide ? 'is-cur' : ''} />
+                ))}
+              </div>
             )}
           </div>
         </div>

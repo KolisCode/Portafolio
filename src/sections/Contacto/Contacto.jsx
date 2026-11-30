@@ -26,7 +26,7 @@ function Contacto() {
         <CtaButton href={`mailto:${EMAIL}`} size="lg">Iniciar conversación</CtaButton>
       </div>
 
-      <ul className="contacto__lista">
+      <ul className="contacto__lista stagger">
         {links.map(({ label, valor, href }) => {
           const externo = href.startsWith('http');
           return (
